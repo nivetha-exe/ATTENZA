@@ -2,7 +2,7 @@
 
 **ATTENZA** is a Verilog RTL implementation of a simplified scaled dot-product attention accelerator, designed to explore the hardware architecture behind the attention mechanism used in Transformer models.
 
-The project implements the attention computation as a sequence of hardware modules, covering dot-product calculation, score scaling, softmax approximation, and weighted-sum generation.
+The project implements attention computation as a sequence of hardware modules, covering dot-product calculation, score scaling, softmax approximation, and weighted-sum generation.
 
 ## Overview
 
@@ -33,7 +33,8 @@ The design is divided into seven functional RTL modules:
 ## Design Specifications
 
 - **HDL:** Verilog
-- **Development tool:** AMD Xilinx Vivado
+- **Development tool:** AMD Xilinx Vivado 2026.1
+- **Target FPGA:** Xilinx Artix-7 `xc7a35tftg256-1`
 - **Design type:** RTL-based digital hardware accelerator
 - **Vector dimension:** 4
 - **Number of Key-Value pairs:** 3
@@ -57,11 +58,11 @@ The top-level simulation produced the following output:
 | Output 3 | 10 |
 | Done | 1 |
 
-Simulation waveforms and synthesis reports are included in the repository.
+Seven testbenches are included in the repository to support module-level and integrated functional verification.
 
 ## Synthesis
 
-The RTL design was synthesized using Vivado for the selected Xilinx Artix-7 target (`xc7a35tftg256-1`).
+The RTL design was synthesized using Vivado for the selected Xilinx Artix-7 target.
 
 Reported synthesis resource utilization:
 
@@ -72,13 +73,12 @@ Reported synthesis resource utilization:
 | Block RAM | 0 |
 | DSP | 0 |
 
-These figures represent the reported synthesis results for this configuration, not a routed implementation.
+These figures represent reported synthesis results for this configuration, not a routed implementation.
 
 ## Project Structure
 
 ```text
 ATTENZA/
-│
 ├── rtl/
 │   ├── mac_unit.v
 │   ├── dot_product_engine.v
@@ -87,8 +87,7 @@ ATTENZA/
 │   ├── softmax_unit.v
 │   ├── weighted_sum_engine.v
 │   └── attention_top.v
-│
-├── testbench/
+├── tb/
 │   ├── mac_unit_tb.v
 │   ├── dot_product_engine_tb.v
 │   ├── scaling_unit_tb.v
@@ -96,13 +95,8 @@ ATTENZA/
 │   ├── softmax_unit_tb.v
 │   ├── weighted_sum_engine_tb.v
 │   └── attention_top_tb.v
-│
-├── simulation/
-│   └── [Simulation waveform screenshots]
-│
-├── reports/
-│   └── [Synthesis reports]
-│
+├── constraints/
+│   └── attenza_timing.xdc
 └── README.md
 ```
 
@@ -126,7 +120,7 @@ Potential extensions include configurable vector dimensions, scalable sequence l
 
 **Nivetha Mohanraj**
 
-VLSI Design and Technology  
+B.E. VLSI Design and Technology  
 Interested in RTL Design, Digital Design, and ASIC Design.
 
 ---
