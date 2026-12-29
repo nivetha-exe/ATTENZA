@@ -123,6 +123,4 @@ Potential extensions include configurable vector dimensions, scalable sequence l
 B.E. VLSI Design and Technology  
 Interested in RTL Design, Digital Design, and ASIC Design.
 
----
 
-*ATTENZA — Exploring Transformer Attention Through RTL Design.*
